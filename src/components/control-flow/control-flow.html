@@ -1,0 +1,96 @@
+<div class="row">
+    <div class="col-3">
+        <input type="checkbox" [(ngModel)]="hasOfferCode"> Do you have offer code ?
+    </div>
+    @if (hasOfferCode)
+    {
+    <div class="col-3">
+        <input type="text" class="form-control" placeholder="Enter offer code">
+        {{hasOfferCode}}
+    </div>
+    }
+</div>
+<hr>
+<div class="row">
+    <div class="col-3">
+        @if(isSuccessDivVisible())
+        {
+        <div class="bg-success ">
+            Success Div
+        </div>
+        }@else {
+        <div class="bg-danger">
+            Error Div
+        </div>
+        }
+    </div>
+    <div class="col-3">
+        <button class="btn btn-success" (click)="toggleDiv()">Toggle</button>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-3">
+            <input type="text" placeholder="%" [(ngModel)]="studentTotalMarks">
+        </div>
+        <div class="col-3">
+            @if(studentTotalMarks > 70)
+            {
+            <strong class="text-success">Student Has A Grade</strong>
+            }@else if (studentTotalMarks< 70 && studentTotalMarks>= 60) {
+                <strong class="text-success">Student Has B Grade</strong>
+                }@else if (studentTotalMarks >50 && studentTotalMarks >= 35) {
+                <span class="text-warning">Student Has C Grade</span>
+                }@else {
+                @if(studentTotalMarks == 0)
+                {
+                <span class="text-danger">Please enter valid marks</span>
+                }@else{
+                <span class="text-warning">Student Fails</span>
+                }
+                }
+        </div>
+
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-3">
+            <ul>
+                @for(item of offerList; track $index)
+                {
+                <li>{{item}}</li>
+                }
+            </ul>
+        </div>
+        <div class="col-8">
+            @for(item of productCategoryList; track $index)
+            {
+            <button class="btn btn-primary mx-2">{{item}}</button>
+            }
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-6">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Sr No</th>
+                        <th>Name</th>
+                        <th>City</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(item of employeeList; track $index)
+                    {
+                    <tr>
+                        <td>{{$index + 1}}</td>
+                        <td>{{item.name}}</td>
+                        <td>{{item.city}}</td>
+                        <td>{{item.isActive}}</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
